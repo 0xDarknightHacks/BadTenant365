@@ -2,6 +2,19 @@
 
 All notable changes to BadTenant365 are recorded here.
 
+## [1.1.0] - 2026-12-24
+
+- **Removed six catalogue entries entirely:** ENT-10C, ENT-26, MDO-11, ORG-01, ORG-04 and TMS-05. This is a script-powered tool, and none of the six had a viable automated write path, so they were stubs that only ever reported `NotImplemented`. Their scenario files, YAML definitions and tickets are deleted; this entry is the historical record of why:
+  - ENT-10C: the service refuses to create any new Conditional Access policy using the retired "Require approved app" control, even disabled (live-tested twice).
+  - ENT-26: needs real third-party identity providers to federate against.
+  - MDO-11: system alert policies cannot be disabled programmatically.
+  - ORG-01: no documented write API for those org-wide admin-center settings.
+  - ORG-04: Microsoft Learn documents third-party storage in Microsoft 365 on the web only as an admin center toggle, with no programmatic path (it is on by default).
+  - TMS-05: the only cmdlet is documented "do not use outside the Teams admin center".
+- Catalogue is now **70 entries**: 68 working scenarios and 2 no-op parents (ENT-10, ENT-25), and none closed. A full `-All -WhatIf` preview reports no `NotImplemented`.
+- ENT-10 (the no-op parent) now points to ENT-10A, ENT-10B, ENT-10D and ENT-10E.
+- Version 1.1.0 (minor): a scope change, not a bugfix. The IDs above no longer exist, so `-ScenarioId` with any of them is now an unknown-scenario error instead of `NotImplemented`. No working scenario changed.
+
 ## [1.0.0] - 2026-12-24
 
 - **SPO-04 proven live (E5, run-20261224-212041-510, `tools/verify-spo04.ps1`):** secure state forced first, deploy set `DisallowInfectedFileDownload` to false (independent read confirmed), revert returned it to true (1 of 1 Reverted), original restored. Its write path had never run live before (both tenants were already vulnerable). ORG-05 is now the only working scenario whose write path has never run live.

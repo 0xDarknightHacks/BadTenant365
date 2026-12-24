@@ -9,7 +9,7 @@ ENT-25, EXO-08 and SPO-05 in 02_blocked/ are history only.
 | ENT-10B | Scenarios/ENT-10B-*.ps1 | DISABLED policy with includeUsers=None | same | same run, reverted |
 | ENT-10D | Scenarios/ENT-10D-*.ps1 | Report-only legacy-auth BLOCK policy (looks protective, enforces nothing) | same | same run, reverted |
 | ENT-10E | Scenarios/ENT-10E-*.ps1 | Plain security group excluded from a report-only MFA policy | policy, then EntraGroup:Created | same run, reverted |
-| ENT-10 | parent | no-op, points to 10A-E | - | - |
+| ENT-10 | parent | no-op, points to 10A, 10B, 10D, 10E | - | - |
 | ENT-25A | Scenarios/ENT-25A-*.ps1 | Catalog + group resource with no access package | GraphResource:Created (catalog), EntraGroup:Created | same run, reverted |
 | ENT-25B | Scenarios/ENT-25B-*.ps1 | As 25A plus a user added directly to the governed group | + EntraUser:Created | same run, reverted |
 | ENT-25C | Scenarios/ENT-25C-*.ps1 | Dynamic group, rule (user.accountEnabled -eq true) | EntraGroup:Created | same run, reverted |
@@ -21,7 +21,7 @@ ENT-25, EXO-08 and SPO-05 in 02_blocked/ are history only.
 Licence flag (2026-12-23): ENT-25A and ENT-25B passed live here only thanks to the tenant's single P2 licence; they are
 reclassified as "implemented, awaiting E5-tenant validation" (see LICENSING-STATUS.md). Their evidence above stays on record.
 
-Not on this list: ENT-10C, closed as WILL NOT IMPLEMENT (see 04_wont_implement/ENT-10C.md).
+Not on this list: ENT-10C, which was removed from the catalogue in v1.1.0 (see CHANGELOG.md).
 
 Deviations (disclosed): IsCrownJewel is rebuilt from JobTitle because the generator never stores it; SPO-05 creates its own
-sites because the generator makes none; ENT-10A-E are report-only/disabled policies (never enabled); ENT-24 is assertion-only.
+sites because the generator makes none; ENT-10A, 10B, 10D and 10E are report-only/disabled policies (never enabled); ENT-24 is assertion-only.

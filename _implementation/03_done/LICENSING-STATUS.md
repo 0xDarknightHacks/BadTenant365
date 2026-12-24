@@ -2,7 +2,7 @@
 
 Validation tenants: Business Premium CDX, plus ONE standalone Entra ID P2 licence, no E5 (BP); and a Microsoft 365 E5 tenant, where the six
 flagged scenarios were checked afterwards on 2026-12-23 (results below; the authoritative per-scenario proof table is in `_implementation/STATUS.md`).
-Source: the YAML `licensing` fields of all 76 scenarios (operator scan, 2026-12-23).
+Source: the YAML `licensing` fields of all 76 scenarios of the catalogue as it stood then (operator scan, 2026-12-23; six of them were removed in v1.1.0).
 
 | YAML licensing (BP / E5) | Count | Handling |
 |---|---|---|

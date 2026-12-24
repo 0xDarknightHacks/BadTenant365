@@ -19,17 +19,17 @@ own app registration, certificate CN=BadTenant365-E5, `config-e5.json`, output `
   then reconnect. E5 work must run in a separate `pwsh -NoProfile` session from BP work.
 - RULE: no purge or delete by name pattern, ever; permanent deletes go by ledger id only (see the X1050 incident in the Log).
 
-## Authoritative counts (catalogue = 76)
+## Authoritative counts (catalogue = 70)
 | Class | Count | IDs |
 |---|---|---|
-| Working scenarios | 68 | 5 references + 56 implemented originals + 7 split tickets (ORG-04 moved to will-not-implement 2026-12-24) |
+| Working scenarios | 68 | 5 references + 56 implemented originals + 7 split tickets |
 | No-op parents | 2 | ENT-10, ENT-25 (point to their splits) |
-| Will not implement | 6 | ORG-04 (no documented programmatic path; Learn lists only the admin center toggle; closed 2026-12-24), ENT-10C (service refuses the retired "Require approved app" control, even disabled; live-tested twice), ENT-26 (needs real third-party identity providers), MDO-11 (system alerts cannot be disabled programmatically), ORG-01 (no documented write API for these admin-center settings), TMS-05 (only cmdlet is documented "do not use outside Teams admin center"). Stubs still throw `NotImplementedException` (verified by code scan 2026-12-23) |
+| Will not implement | 0 | The six formerly closed entries (ENT-10C, ENT-26, MDO-11, ORG-01, ORG-04, TMS-05) were REMOVED from the catalogue on 2026-12-24 (v1.1.0); the reasons are in CHANGELOG.md [1.1.0] |
 | Blocked / backlog | 0 / 0 | |
 
-Shelves (verified by file listing 2026-12-23): `01_backlog` empty; `02_blocked` holds 11 files, ALL one-to-few-line `MOVED ->` tombstones (so 0 blocked);
-`03_done` holds 53 tickets + the ORG-04 tombstone (moved 2026-12-24) + `LICENSING-STATUS.md` + `ROUND2-VERIFIED.md` (the 10 round-2 items ENT-10A/B/D/E, ENT-25A/B/C, ENT-24, EXO-08, SPO-05 are documented there);
-`04_wont_implement` holds 6 (ORG-04 added 2026-12-24); `05_awaiting_validation` holds only a tombstone README. `Private/RevertMap.psd1` has 47 entries (verified 2026-12-23).
+Shelves (verified by file listing 2026-12-23): `01_backlog` empty; `02_blocked` holds 6 one-to-few-line `MOVED ->` tombstones after the 2026-12-24 removal (so 0 blocked);
+`03_done` holds 53 tickets + `LICENSING-STATUS.md` + `ROUND2-VERIFIED.md` (the 10 round-2 items ENT-10A/B/D/E, ENT-25A/B/C, ENT-24, EXO-08, SPO-05 are documented there);
+`04_wont_implement` was deleted on 2026-12-24 together with the six entries it held; `05_awaiting_validation` holds only a tombstone README. `Private/RevertMap.psd1` has 47 entries (verified 2026-12-23).
 
 ## PROOF TABLE (authoritative)
 Derived 2026-12-23 from every `run.log` and `ledger.json` in `BadTenant365-output` (BP) and `BadTenant365-output-e5` (E5): run completion lines
@@ -43,7 +43,7 @@ cross-checked against the Log below. Where older prose and the run records disag
 Evidence codes: **L** = live deploy, read-back and exact revert (ledger entries all Reverted). **Lp** = live, but one sub-step cannot be written.
 **N** = live run found the tenant already vulnerable, nothing written. **A** = assertion-only by design (never writes; a WhatIf run executes it fully).
 **W** = WhatIf-only: previewed or read, NEVER written live in that tenant. **LIM** = live, fails by design (documented limitation, exact revert).
-**P** = no-op parent. **X** = will not implement. `-` = not run in that tenant.
+**P** = no-op parent. `-` = not run in that tenant.
 
 | ID | BP | E5 | Note |
 |---|---|---|---|
@@ -59,7 +59,6 @@ Evidence codes: **L** = live deploy, read-back and exact revert (ledger entries 
 | ENT-10 | P | - | |
 | ENT-10A | L 23-154219-334 | - | |
 | ENT-10B | L 23-154219-334 | - | |
-| ENT-10C | X | - | live attempts Failed (23-154219-334, 23-160418-967) |
 | ENT-10D | L 23-154219-334 | - | |
 | ENT-10E | L 23-154219-334 | - | 2 ledger entries |
 | ENT-11 | L 23-125057-289 | - | reads lag writes by minutes |
@@ -80,7 +79,6 @@ Evidence codes: **L** = live deploy, read-back and exact revert (ledger entries 
 | ENT-25A | L 23-154219-334 (needed the P2 licence) | L 23-183303-752 | proven on both |
 | ENT-25B | L 23-154219-334 (needed the P2 licence) | L 23-183733-626 | proven on both |
 | ENT-25C | L 23-154219-334 | - | |
-| ENT-26 | X | - | |
 | ENT-27 | L 23-121215-419 | - | |
 | ENT-28 | L 23-123143-861 | - | first live try failed, fixed |
 | EXO-01 | L 22-183652-359 | - | reference |
@@ -101,12 +99,9 @@ Evidence codes: **L** = live deploy, read-back and exact revert (ledger entries 
 | MDO-08 | L 22-221937-740 (effect unlicensed on BP) | L 23-184337-171 | proven with a real licensed effect on E5 |
 | MDO-09 | A | A, partial 23-184848-029, 23-185145-516 | Strict preset is ENABLED on E5 (reported, not changed); priority-account tags cannot be read from automation (no Get-UserTag, no Get-User -IsVIP, no VIP filter) - check in the Defender portal |
 | MDO-10 | Lp 22-221937-740, 22-222652-426 | - | Teams ZAP step cannot be written |
-| MDO-11 | X | - | |
 | MDO-12 | A | - | no DKIM signing config on BP |
-| ORG-01 | X | - | |
 | ORG-02 | L 23-095455-478 | - | sign-in half was a no-op (no shared mailboxes) |
 | ORG-03 | A | - | |
-| ORG-04 | X | - | closed 2026-12-24 (was W 23-142114-708): no documented programmatic write path, see 04_wont_implement/ORG-04.md |
 | ORG-05 | N 23-095455-478 | W (23-185340-634): already off | write path never exercised on either tenant |
 | PUR-01 | L 23-222800-778 | - | reference; genuine effect proven 2026-12-23 after a DEFECT FIX (see Log): ledger prior state True, the Exchange-copy read flipped to False right after the deploy, revert returned it to True within 30 s. The earlier runs 23-200437-833 and 23-221907-009 used the Compliance copy for the read, which wrongly reported False |
 | PUR-02 | L 22-223750-649 | - | |
@@ -122,7 +117,6 @@ Evidence codes: **L** = live deploy, read-back and exact revert (ledger entries 
 | TMS-02 | L 22-223750-649 | - | |
 | TMS-03 | L 22-223750-649 | - | |
 | TMS-04 | N 22-223750-649 | L 24-182957-288 | E5: write path and revert handler proven 2026-12-24 by forcing the secure state first (`tools/verify-handlers.ps1`) |
-| TMS-05 | X | - | |
 
 ### Totals from the table
 - **BP, 68 working scenarios (updated 2026-12-24 after the baseline-verified pass; ORG-04 was reclassified X the same day, it was W):** L 54; Lp 1 (MDO-10); LIM 1 (ENT-13); N 5 (ENT-12, EXO-04, ORG-05, SPO-04, TMS-04);
@@ -161,8 +155,7 @@ Run ids below are `run-20261224-<id>`. **56 of 59 scenarios CLEAN, 3 NO-OP (alre
   An earlier SPO-01 run (171140-438) is the live proof of the `None->View` drift: prior `DefaultLinkPermission None`, after the revert `View`, every other value identical; the E5 tenant now holds `View`.
 - **Teams, 3 CLEAN + 1 NO-OP:** TMS-01 172651-271, TMS-02 172715-674, TMS-03 172740-588. TMS-04 NO-OP 172804-133.
 - **Not proven on E5:** EXO-04, SPO-04, TMS-04 (E5 already vulnerable; the tool correctly changes nothing). All three were also no-ops on BP (already vulnerable). EXO-04 and TMS-04 were later proven on E5 (2026-12-24, secure state forced first, `tools/verify-handlers.ps1`), and SPO-04 the same way (run 24-212041-510, `tools/verify-spo04.ps1`).
-- **Not run (by design):** assertion-only ENT-21, ENT-24, MDO-09, MDO-12, ORG-03, PUR-04, PUR-05; ORG-05 (already off, no write); ENT-13 (LIM). ORG-04 is will-not-implement (X) since 2026-12-24.
-
+- **Not run (by design):** assertion-only ENT-21, ENT-24, MDO-09, MDO-12, ORG-03, PUR-04, PUR-05; ORG-05 (already off, no write); ENT-13 (LIM).
 ## Workspace additions made outside `_implementation/` (all part of this effort)
 - `Private/Invoke-BtScenarioHelpers.ps1` and `Private/Invoke-BtSpoTenant.ps1`: shared helpers, see PATTERN.md section 6.
 - `Private/RevertMap.psd1` (47 entries) and `Private/Invoke-BtRevertEntry.ps1` (handlers, see PATTERN.md section 4); revert types added since the scaffold include
@@ -286,3 +279,4 @@ Run ids below are `run-20261224-<id>`. **56 of 59 scenarios CLEAN, 3 NO-OP (alre
   (1) SPO-04 PROVEN LIVE on E5 (`tools/verify-spo04.ps1`, tenant-id guarded, PnP flavour, direct reads bypassing the module cache): original DisallowInfectedFileDownload False; set True by hand; deploy run-20261224-212041-510 ("DisallowInfectedFileDownload=false", Deployed=1, ledger SPOTenantSetting);
   independent read confirmed False; `Remove-BadTenant365Deployment -RunId` gave Reverted=1; baseline True confirmed; original False restored and confirmed. Result line: CLEAN. ORG-05 remains the only working scenario whose write path has never run live.
   (2) Version set to 1.0.0 (ModuleVersion 1.0.0, PSData Prerelease removed); RELEASE-NOTES.md retitled and finalised. (3) Git: the folder is not a git repository (`fatal: not a git repository`); .gitignore reviewed before any commit.
+- V1.1.0 SCOPE REDUCTION (2026-12-24, operator decision; edits by the authoring agent, deletions and checks by operator-run commands): the six will-not-implement entries (ENT-10C, ENT-26, MDO-11, ORG-01, ORG-04, TMS-05) were REMOVED from the catalogue entirely (stubs, YAMLs, tickets, tombstones; their reasons live in CHANGELOG.md [1.1.0]). Catalogue = 70 (68 working, 2 no-op parents, 0 will-not-implement); by workload ENT 35, EXO 8, MDO 11, ORG 3, PUR 5, SPO 5, TMS 4. No `Public/` or `Private/` file named any of the six IDs, and no `RevertMap.psd1` entry was used only by them (the stubs never wrote a ledger entry), so no code besides the ENT-10 parent comment changed. Older log entries above keep the removed IDs as history. VALIDATION (operator-run, BP): the module parses with 0 errors, 70 scenario files and 70 YAMLs remain, `Import-Module` reports version 1.1.0 and exports the same 5 public commands, and the full preview `-All -WhatIf` = `WhatIf=70`, no NotImplemented, no Failed (run-20261224-224540-443).

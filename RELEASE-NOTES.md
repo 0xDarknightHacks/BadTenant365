@@ -1,11 +1,10 @@
-# BadTenant365 1.0.0 - release notes
+# BadTenant365 1.1.0 - release notes
 
 BadTenant365 deliberately misconfigures a disposable Microsoft 365 CDX demo tenant as a cyber range. Use it on lab tenants
 only, never on production. The lab-tenant safety gate (`labTenantIds` allow-list, no verified custom domains) stays on for every write.
 
 ## What you get
-- 76 catalogue entries: 68 working scenarios, 2 no-op parents (ENT-10, ENT-25) and 6 closed as will-not-implement
-  (ENT-10C, ENT-26, MDO-11, ORG-01, ORG-04, TMS-05, which report `NotImplemented`).
+- 70 catalogue entries: 68 working scenarios and 2 no-op parents (ENT-10, ENT-25).
 - A per-run ledger and a central revert map, so a run can be undone with `Remove-BadTenant365Deployment`.
 - Linux, macOS and Windows support (PnP.PowerShell for SharePoint on every OS).
 
@@ -16,7 +15,7 @@ only, never on production. The lab-tenant safety gate (`labTenantIds` allow-list
   (EXO-04 run-20261224-182845-412, TMS-04 run-20261224-182957-288, SPO-04 run-20261224-212041-510). **ORG-05's write path has never run live on either tenant** (limitation 14).
 - **7** are assertion-only by design (ENT-21, ENT-24, MDO-09, MDO-12, ORG-03, PUR-04, PUR-05): they report state and change nothing.
 - **1** is a documented limitation (ENT-13).
-- The full 76-scenario `-WhatIf` preview is clean (70 previews, 6 `NotImplemented`, 0 failed, confirmed live in run-20261224-183445-926; it was 71 / 5 before ORG-04 was closed) with the app scoped to the five
+- The full 70-scenario `-WhatIf` preview is clean (`WhatIf=70`, no `NotImplemented`, 0 failed, confirmed live on BP in run-20261224-224540-443) with the app scoped to the five
   least-privilege directory roles instead of Global Administrator.
 
 ## Limitations you should know before you run it
@@ -24,8 +23,8 @@ only, never on production. The lab-tenant safety gate (`labTenantIds` allow-list
    confirmed back at baseline on an E5 tenant. EXO-04, SPO-04 and TMS-04 were already vulnerable there (nothing written), so each was then proven separately by forcing the secure
    state first (deploy, independent read, revert by run id, baseline confirmed, original restored): all three are CLEAN, which makes all 59. ENT-12 (security-group half only), ENT-17 (Authenticator context only), ENT-20 (4 of 10 rules) and MDO-10
    (no Teams ZAP) are partial for the reasons in STATUS.md.
-2. **ORG-04 is will-not-implement.** Third-party storage in Microsoft 365 on the web is on by default; Microsoft Learn documents only an
-   admin center toggle for it and no programmatic path (not proven impossible). Turn it off by hand in the admin center to harden. ENT-04 to ENT-09 and ENT-15 are proven live.
+2. **The catalogue IDs have gaps.** ENT-10C, ENT-26, MDO-11, ORG-01, ORG-04 and TMS-05 were removed in 1.1.0 because none had a viable automated write path
+   (details in `CHANGELOG.md`); those IDs no longer exist, so `-ScenarioId ENT-26` is now an unknown-scenario error. ENT-04 to ENT-09 and ENT-15 are proven live.
 3. **ENT-13 fails by design on both tested tenants.** The service accepts the change and then drops the legacy consent policy. The
    run ends `Failed` and the revert is exact. The cause is unconfirmed.
 4. **MDO-09 and MDO-10 are partial.** MDO-09 cannot read priority-account tags from an app-only session (`Get-UserTag` does not exist,
@@ -63,6 +62,11 @@ only, never on production. The lab-tenant safety gate (`labTenantIds` allow-list
 15. **Some halves are unproven because the tenants had nothing to change:** ENT-20's approval and expiration rules (already weak), ORG-02's shared-mailbox half (no shared mailboxes),
     ENT-12's Microsoft 365 group half (already open on E5). The SharePoint Online module flavour (Windows only) and the Windows certificate cmdlets were validated on Linux only.
 
+## Changes in 1.1.0
+- **Scope reduction:** the six catalogue entries that had no viable automated write path (ENT-10C, ENT-26, MDO-11, ORG-01, ORG-04, TMS-05) were removed entirely: their scenario stubs, YAML definitions and tickets are
+  gone. This is a script-powered tool, and a step that can only be done by hand in an admin center does not belong in it. The catalogue is now 70 entries (68 working, 2 no-op parents) with nothing that reports `NotImplemented`.
+  ENT-10 now points to ENT-10A, ENT-10B, ENT-10D and ENT-10E. No working scenario changed.
+
 ## Changes in 1.0.0
 - SPO-04 write path and revert proven live on E5 (run-20261224-212041-510, `tools/verify-spo04.ps1`): secure state forced first, deploy changed `DisallowInfectedFileDownload` to false and the independent read confirmed it,
   the revert returned it to true (1 of 1 Reverted), and the original value was restored and confirmed. Nothing else in the product changed from 0.3.0-beta2 except the version (1.0.0, no prerelease label).
@@ -82,12 +86,12 @@ only, never on production. The lab-tenant safety gate (`labTenantIds` allow-list
 
 ## Changes since 0.3.0-beta1 (final closing batch)
 - `New-BadTenant365Company` skips mail-enabled and dynamic groups and uses a tool-owned "BT365 <name>" group instead; group-membership adds retry on replication lag.
-- ORG-04 closed as will-not-implement (68 working, 6 will-not-implement; full preview = 70 previews, 6 `NotImplemented`).
+- ORG-04 closed as will-not-implement (later removed from the catalogue in 1.1.0 together with the other five; see "Changes in 1.1.0").
 - New `tools/` folder with the regression harnesses used for this release.
 
 ## Release status
 Closed: SPO-04 (`tools/verify-spo04.ps1`), the revert handlers for EXO-04, the OWA half of EXO-07 and TMS-04 (proven live on E5 by forcing the secure state first, `tools/verify-handlers.ps1`), the
 cmdlet-collision audit (no collision, including the 11 SharePoint and certificate names), the group-membership retry and the mail-enabled-group fix (both confirmed live on E5),
-ORG-04 (closed as will-not-implement) and the test harnesses (now tracked in `tools/`: `verify-e5.ps1`, `verify-handlers.ps1`, `verify-spo04.ps1`, `test-company-membership.ps1`).
-Nothing known blocks v1.0.0; the accepted limitations are the numbered list above. Optional and untested: the ORG-04 experiment (toggle the admin center setting once and diff service principals), and the Windows-only branches
+the removal of the six unimplementable entries (1.1.0) and the test harnesses (now tracked in `tools/`: `verify-e5.ps1`, `verify-handlers.ps1`, `verify-spo04.ps1`, `test-company-membership.ps1`).
+Nothing known blocks v1.1.0; the accepted limitations are the numbered list above. Optional and untested: the Windows-only branches
 (SharePoint Online module flavour of the SharePoint wrappers, Windows certificate cmdlets in `Initialize-BadTenant365App`), which were validated on Linux only.

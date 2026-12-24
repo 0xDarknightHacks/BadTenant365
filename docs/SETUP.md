@@ -106,7 +106,7 @@ assign to the `BadTenant365` service principal either:
   **Authentication Policy Administrator**.
 
 The Business Premium validation tenant ran with exactly the five least-privilege roles (Global Administrator removed).
-After the change, a full `-All -WhatIf` preview gave the same result as before (71 previews, 5 `NotImplemented`, 0 failed; now 70 and 6 since ORG-04 was closed as will-not-implement), and
+After the change, a full `-All -WhatIf` preview gave the same result as before (71 previews, 5 `NotImplemented`, 0 failed at that time; the unimplementable entries have since been removed from the catalogue, so a preview now shows 70 previews and no `NotImplemented`), and
 EXO-02, MDO-02, TMS-02, SPO-03 and PUR-02 were deployed and reverted live without a missing-permission error. The other scenarios
 were previewed but not re-run live under the scoped roles, and a preview only reads, so if a write fails with an authorisation error
 after a role change, check the role first. Note that the app also holds the Graph permission `RoleManagement.ReadWrite.Directory`,
@@ -219,9 +219,8 @@ Each run creates `<outputRoot>/runs/<run-id>/` with `ledger.json`, `run.log` and
 `summary.json`. The summary reports per-scenario status:
 `Deployed` / `Skipped` / `NotImplemented` / `Failed` / `WhatIf`.
 
-> As of v1.0.0, 68 of the 76 catalogue entries deploy real changes or report the tenant's state; ENT-10 and
-> ENT-25 are no-op parents, and 6 scenarios are closed as will-not-implement and always report
-> `NotImplemented` (see README "Implementation status" and "Known limitations" below).
+> As of v1.1.0, 68 of the 70 catalogue entries deploy real changes or report the tenant's state; ENT-10 and
+> ENT-25 are no-op parents (see README "Implementation status" and "Known limitations" below).
 
 ---
 
@@ -269,13 +268,13 @@ disposable tenant, simply discard and reprovision from CDX.
 ## Known limitations (read before a validation run)
 
 The per-scenario evidence (what was deployed and reverted live, on which tenant) is the proof table in
-`_implementation/STATUS.md`. In short, as of v1.0.0:
+`_implementation/STATUS.md`. In short, as of v1.1.0:
 
 - **Tested on two tenants.** On Business Premium 55 of the 68 working scenarios were deployed and reverted live, and 5 more ran live
   against a tenant that was already vulnerable. On an **E5 tenant** 56 of 59 testable scenarios were deployed, confirmed by an independent
   read, reverted and confirmed back at baseline; EXO-04, SPO-04 and TMS-04 were already vulnerable there (nothing written); EXO-04, SPO-04 and TMS-04 were then each proven by forcing the secure state first, which covers all 59. ORG-05's write path has never run live on either tenant. See
   STATUS.md. Partial on E5: ENT-12 (security-group half), ENT-17 (Authenticator context only), ENT-20 (4 of 10 rules), MDO-10 (no Teams ZAP).
-- **Not run live at all:** ORG-04 is closed as will-not-implement (Microsoft Learn documents only an admin center toggle for third-party storage in Microsoft 365 on the web). All five reference
+- **Not run live at all:** ORG-05's write path (the setting was already off on both tenants). All five reference
   scenarios were deployed and reverted live with a real effect. 7 scenarios are assertion-only by design (ENT-21, ENT-24,
   MDO-09, MDO-12, ORG-03, PUR-04, PUR-05): they report the tenant's state and change nothing.
 - **Many scenarios are no-ops on a tenant that is already vulnerable** (nothing is written and nothing is ledgered).
@@ -303,7 +302,6 @@ The per-scenario evidence (what was deployed and reverted live, on which tenant)
   back as `-1` or `None` cannot be written back either.
 - **Reads lag writes by minutes** for Conditional Access policies, `authorizationPolicy` and Entra groups. Wait before judging
   a read-back.
-- **Six scenarios will not be implemented:** ENT-10C, ENT-26, MDO-11, ORG-01, ORG-04, TMS-05 (reasons in the README).
 
 ---
 
@@ -318,5 +316,4 @@ The per-scenario evidence (what was deployed and reverted live, on which tenant)
 | `Safety gate: …` | Add the tenant ID to `labTenantIds`; grant `Organization.Read.All`; custom-domain tenants are refused by design. |
 | Company user skipped "in the Entra recycle bin" | Revert that company run with `-PurgeDeleted`, or use another `-Seed`. |
 | Scenario shows `Skipped - surface not connected` | Connect that workload (step 5) / add it to `workloads`. |
-| Scenario shows `NotImplemented` | Expected for the 6 scenarios closed as will-not-implement (ENT-10C, ENT-26, MDO-11, ORG-01, ORG-04, TMS-05). |
 | YAML parsing odd | Install `powershell-yaml` for full-fidelity parsing. |

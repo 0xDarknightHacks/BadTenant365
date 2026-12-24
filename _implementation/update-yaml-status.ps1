@@ -28,7 +28,6 @@ $map['SPO-02'] = 'E5 live-verified 2026-12-24 (an unset DefaultLinkPermission re
 
 foreach ($id in 'EXO-04','SPO-04','TMS-04') { $map[$id] = 'E5 live run found the tenant already vulnerable (no-op)' }
 foreach ($id in 'ENT-21','ENT-24','MDO-12','ORG-03','PUR-05') { $map[$id] = 'E5 not run (assertion-only by design)' }
-$map['ORG-04'] = 'E5 not run (no write path, previewed only)'
 
 $bpIds = @('ENT-04','ENT-05','ENT-06','ENT-07','ENT-08','ENT-09','ENT-15')
 

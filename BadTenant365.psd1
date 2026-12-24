@@ -1,6 +1,6 @@
 @{
     RootModule        = 'BadTenant365.psm1'
-    ModuleVersion     = '1.0.0'
+    ModuleVersion     = '1.1.0'
     GUID              = 'b7a1f3c2-5d64-4e8a-9f20-2c9d6e4a1b00'
     Author            = 'BadTenant365'
     CompanyName       = 'BadTenant365'

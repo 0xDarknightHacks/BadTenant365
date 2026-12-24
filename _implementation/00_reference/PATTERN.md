@@ -101,7 +101,7 @@ data, the admin running the tool, the app's own service principal).
 - Further helpers in the same file (added during implementation and live fixes): `Invoke-BtGraphRetry` (retries Graph calls that fail right after an object is created: 404,
   `NoBackingApplicationObject`, `PrincipalNotFound`; used by ENT-22, ENT-23, ENT-28 and the `AppRegistration:Created` revert), `New-BtLabApp` (creates a `BT365-` lab app registration),
   `New-BtRandomPassword`, `Set-BtDirectorySetting` (groupSettings, ENT-18), `Get-BtAuthMethodODataType` (authentication-methods `@odata.type` mapping),
-  `New-BtCaPolicy` (ENT-10A..E), `New-BtEmCatalogWithGroup` (ENT-25A/B).
+  `New-BtCaPolicy` (ENT-10A, 10B, 10D, 10E), `New-BtEmCatalogWithGroup` (ENT-25A/B).
 - `Invoke-BtSpoTenant.ps1`: `Get-BtSpoTenant`, `Set-BtSpoTenant` (5-minute read cache, cleared by Set), and the site wrappers `Get-BtSpoSite`, `New-BtSpoSite`, `Add-BtSpoSiteAdmin`,
   `Remove-BtSpoSite` (PnP and SPO flavours; the SPO flavour has only been mock-tested).
 - Scenario-local helpers (inside one scenario file, allowed by section 1): `Get-BtTeamsDomainNames`, `Get-BtTeamsFederationState`, `Restore-BtTeamsFederation` in TMS-01.
