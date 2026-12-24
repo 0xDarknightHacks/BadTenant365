@@ -1,0 +1,28 @@
+# BadTenant365 scenario definition
+# Schema: metadata-only (v0) — concrete Graph/PowerShell parameters to be added once the deploy engine is designed
+
+id: MDO-02
+title: Unsafe allow lists
+workload: Defender for Office 365
+scenario:
+  vulnerable_state: Allowed domains, senders, IPs and safe list
+write_path: Exchange Online PowerShell
+licensing:
+  business_premium: 'Yes'
+  enterprise_e5: 'Yes'
+status: BP live-verified; E5 live-verified 2026-12-24 (baseline, deploy, independent read, revert, baseline)
+risk_level: High
+operational_note: null
+reference_checks:
+  count: 10
+  ids:
+  - CIS.M365.2.1.12
+  - CIS.M365.2.1.13
+  - CIS.M365.2.1.14
+  - CISA.MS.SECURITYSUITE.6.2
+  - CISA.MS.SECURITYSUITE.8.1
+  - CISA.MS.SECURITYSUITE.8.2
+  - ORCA.109
+  - ORCA.114
+  - ORCA.118.1
+  - ORCA.118.3

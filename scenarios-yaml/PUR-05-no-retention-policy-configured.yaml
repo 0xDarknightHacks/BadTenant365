@@ -1,0 +1,19 @@
+# BadTenant365 scenario definition
+# Schema: metadata-only (v0) — concrete Graph/PowerShell parameters to be added once the deploy engine is designed
+
+id: PUR-05
+title: No retention policy configured
+workload: Purview
+scenario:
+  vulnerable_state: No retention policy covers Exchange, OneDrive or Teams locations, so content can be
+    permanently deleted before an investigation
+write_path: Security & Compliance PowerShell
+licensing:
+  business_premium: 'Yes'
+  enterprise_e5: 'Yes'
+status: BP assertion-only (never writes); E5 not run (assertion-only by design)
+risk_level: High
+operational_note: null
+reference_checks:
+  count: 0
+  ids: []

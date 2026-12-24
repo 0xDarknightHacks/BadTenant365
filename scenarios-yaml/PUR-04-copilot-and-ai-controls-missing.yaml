@@ -1,0 +1,22 @@
+# BadTenant365 scenario definition
+# Schema: metadata-only (v0) — concrete Graph/PowerShell parameters to be added once the deploy engine is designed
+
+id: PUR-04
+title: Copilot and AI controls missing
+workload: Purview
+scenario:
+  vulnerable_state: No DLP, retention or risk policy for AI locations
+write_path: Security & Compliance PowerShell
+licensing:
+  business_premium: 'Yes'
+  enterprise_e5: 'Yes'
+status: Assertion-only, run on both BP and E5 with the same verdict (no enforcing DLP or retention covers Copilot)
+risk_level: Medium
+operational_note: null
+reference_checks:
+  count: 4
+  ids:
+  - CIS.M365.3.2.3
+  - MT.1174
+  - MT.1175
+  - MT.1176

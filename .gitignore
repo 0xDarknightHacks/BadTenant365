@@ -1,0 +1,13 @@
+# BadTenant365 - never commit secrets, tenant config or run output
+*.pfx
+*.p12
+*.key
+*.pem
+*.cer
+config.json
+config/badtenant365.config.json
+BadTenant365-output/
+credentials.csv
+config-*.json
+BadTenant365-output*/
+cert-e5/

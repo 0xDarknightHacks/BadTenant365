@@ -1,0 +1,32 @@
+# BadTenant365 scenario definition
+# Schema: metadata-only (v0) — concrete Graph/PowerShell parameters to be added once the deploy engine is designed
+
+id: ENT-20
+title: Standing privilege instead of PIM
+workload: Entra ID
+scenario:
+  vulnerable_state: Permanent active assignments; no activation approval or alerts
+write_path: Graph
+licensing:
+  business_premium: Yes (1 P2 user)
+  enterprise_e5: 'Yes'
+status: BP live-verified (approval and expiration rules were already weak and unchanged); E5 live-verified 2026-12-24 (4 of 10 rules changed, the rest were already weak)
+risk_level: High
+operational_note: null
+reference_checks:
+  count: 14
+  ids:
+  - CIS.M365.5.3.1
+  - CIS.M365.5.3.4
+  - CIS.M365.5.3.5
+  - CISA.MS.AAD.7.4
+  - CISA.MS.AAD.7.5
+  - CISA.MS.AAD.7.6
+  - CISA.MS.AAD.7.7
+  - CISA.MS.AAD.7.8
+  - CISA.MS.AAD.7.9
+  - ASD.ISM-1649
+  - MT.1030
+  - MT.1031
+  - DISA.V-270335
+  - DISA.V-270255

@@ -1,0 +1,27 @@
+# BadTenant365 scenario definition
+# Schema: metadata-only (v0) — concrete Graph/PowerShell parameters to be added once the deploy engine is designed
+
+id: ENT-15
+title: Weak device join settings
+workload: Entra ID
+scenario:
+  vulnerable_state: Any user joins devices, becomes local admin; no LAPS
+write_path: Graph
+licensing:
+  business_premium: 'Yes'
+  enterprise_e5: 'Yes'
+status: BP live-verified 2026-12-24; E5 live-verified 2026-12-24 (baseline, deploy, independent read, revert, baseline)
+risk_level: Medium
+operational_note: Directory setting only; no device needed
+reference_checks:
+  count: 9
+  ids:
+  - CIS.M365.5.1.4.1
+  - CIS.M365.5.1.4.2
+  - CIS.M365.5.1.4.3
+  - CIS.M365.5.1.4.4
+  - CIS.M365.5.1.4.5
+  - CIS.M365.5.1.4.6
+  - MT.1070
+  - MT.1090
+  - MT.1091

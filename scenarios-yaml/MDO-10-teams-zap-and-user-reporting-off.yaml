@@ -1,0 +1,20 @@
+# BadTenant365 scenario definition
+# Schema: metadata-only (v0) — concrete Graph/PowerShell parameters to be added once the deploy engine is designed
+
+id: MDO-10
+title: Teams ZAP and user reporting off
+workload: Defender for Office 365
+scenario:
+  vulnerable_state: No zero-hour purge; no security reporting in Teams
+write_path: Exchange Online PowerShell + Teams
+licensing:
+  business_premium: 'Yes'
+  enterprise_e5: 'Yes'
+status: BP live-verified except the Teams ZAP step, which cannot be written; E5 live-verified 2026-12-24 (Teams ZAP step cannot be written)
+risk_level: Medium
+operational_note: null
+reference_checks:
+  count: 2
+  ids:
+  - CIS.M365.2.4.4
+  - CIS.M365.8.6.1

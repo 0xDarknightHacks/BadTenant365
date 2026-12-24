@@ -1,0 +1,27 @@
+# BadTenant365 scenario definition
+# Schema: metadata-only (v0) — concrete Graph/PowerShell parameters to be added once the deploy engine is designed
+
+id: ENT-19
+title: Too many and badly formed Global Admins
+workload: Entra ID
+scenario:
+  vulnerable_state: Extra GAs, licensed or mailbox-enabled, service principals with secrets in top roles
+write_path: Graph
+licensing:
+  business_premium: 'Yes'
+  enterprise_e5: 'Yes'
+status: BP live-verified; E5 live-verified 2026-12-24 (baseline, deploy, independent read, revert, baseline)
+risk_level: High
+operational_note: null
+reference_checks:
+  count: 9
+  ids:
+  - CIS.M365.1.1.3
+  - CIS.M365.1.1.4
+  - CISA.MS.AAD.7.1
+  - CISA.MS.AAD.7.2
+  - MT.1032
+  - MT.1027
+  - MT.1028
+  - MT.1029
+  - MT.1025

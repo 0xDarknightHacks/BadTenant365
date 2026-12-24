@@ -1,0 +1,26 @@
+# BadTenant365 scenario definition
+# Schema: metadata-only (v0) — concrete Graph/PowerShell parameters to be added once the deploy engine is designed
+
+id: SPO-01
+title: Anyone sharing for sites and OneDrive
+workload: SharePoint/OneDrive
+scenario:
+  vulnerable_state: Most permissive capability, open reshare, no domain or group limits
+write_path: Graph + SharePoint module
+licensing:
+  business_premium: 'Yes'
+  enterprise_e5: 'Yes'
+status: BP live-verified (reference; deployed, then a read-back after revert matched the prior state exactly); E5 live-verified 2026-12-24 (an unset DefaultLinkPermission reverts to View, known limit)
+risk_level: High
+operational_note: null
+reference_checks:
+  count: 8
+  ids:
+  - CIS.M365.7.2.3
+  - CIS.M365.7.2.4
+  - CIS.M365.7.2.5
+  - CIS.M365.7.2.6
+  - CIS.M365.7.2.8
+  - CISA.MS.SHAREPOINT.1.1
+  - CISA.MS.SHAREPOINT.1.2
+  - CISA.MS.SHAREPOINT.1.3

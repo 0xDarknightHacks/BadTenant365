@@ -1,0 +1,21 @@
+# BadTenant365 scenario definition
+# Schema: metadata-only (v0) — concrete Graph/PowerShell parameters to be added once the deploy engine is designed
+
+id: TMS-04
+title: Channel email and third-party storage on
+workload: Teams
+scenario:
+  vulnerable_state: Email-to-channel and consumer cloud storage enabled
+write_path: Teams PowerShell
+licensing:
+  business_premium: 'Yes'
+  enterprise_e5: 'Yes'
+status: BP live run found the tenant already vulnerable (no-op); E5 live run found the tenant already vulnerable (no-op)
+risk_level: Low
+operational_note: null
+reference_checks:
+  count: 3
+  ids:
+  - CIS.M365.8.1.1
+  - CIS.M365.8.1.2
+  - CISA.MS.TEAMS.4.1

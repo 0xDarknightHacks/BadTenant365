@@ -1,0 +1,33 @@
+# BadTenant365 scenario definition
+# Schema: metadata-only (v0) — concrete Graph/PowerShell parameters to be added once the deploy engine is designed
+
+id: ENT-14
+title: Open guest and self-service sign-up settings
+workload: Entra ID
+scenario:
+  vulnerable_state: Anyone invites guests from any domain; guests read the directory
+write_path: Graph
+licensing:
+  business_premium: 'Yes'
+  enterprise_e5: 'Yes'
+status: BP live-verified; E5 live-verified 2026-12-24 (baseline, deploy, independent read, revert, baseline)
+risk_level: Medium
+operational_note: null
+reference_checks:
+  count: 15
+  ids:
+  - CIS.M365.5.1.6.1
+  - CIS.M365.5.1.6.2
+  - CIS.M365.5.1.6.3
+  - CISA.MS.AAD.8.1
+  - CISA.MS.AAD.8.2
+  - CISA.MS.AAD.8.3
+  - EIDSCA.AP04
+  - EIDSCA.AP05
+  - EIDSCA.AP06
+  - EIDSCA.AP07
+  - EIDSCA.AP14
+  - EIDSCA.ST08
+  - EIDSCA.ST09
+  - MT.1282
+  - MT.1288

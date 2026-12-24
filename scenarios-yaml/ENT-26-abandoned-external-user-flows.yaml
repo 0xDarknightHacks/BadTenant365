@@ -1,0 +1,23 @@
+# BadTenant365 scenario definition
+# Schema: metadata-only (v0) — concrete Graph/PowerShell parameters to be added once the deploy engine is designed
+
+id: ENT-26
+title: Abandoned external user flows
+workload: Entra ID
+scenario:
+  vulnerable_state: Unlinked flows and identity providers, expiring credentials
+write_path: Graph
+licensing:
+  business_premium: 'Yes'
+  enterprise_e5: 'Yes'
+status: Will not implement (needs real third-party identity providers)
+risk_level: Low
+operational_note: null
+reference_checks:
+  count: 5
+  ids:
+  - MT.1277
+  - MT.1278
+  - MT.1279
+  - MT.1280
+  - MT.1281

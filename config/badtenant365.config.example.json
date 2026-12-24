@@ -1,0 +1,27 @@
+{
+  "_comment": "Copy to badtenant365.config.json and fill in. Never commit the real file to source control. For disposable CDX lab/demo tenants only.",
+
+  "tenantId": "00000000-0000-0000-0000-000000000000",
+
+  "_labTenantIds": "Safety gate: nothing is written to a tenant unless its ID is listed here. Add ONLY disposable lab/CDX tenant IDs.",
+  "labTenantIds": [],
+  "_allowCustomDomains": "Safety gate refuses tenants with verified custom (non-onmicrosoft.com) domains unless this is true.",
+  "allowCustomDomains": false,
+
+  "clientId": "11111111-1111-1111-1111-111111111111",
+  "certificateThumbprint": "ABCDEF0123456789ABCDEF0123456789ABCDEF01",
+  "organization": "contoso.onmicrosoft.com",
+
+  "sharePointAdminUrl": "https://contoso-admin.sharepoint.com",
+  "sharePointModule": "PnP",
+
+  "licensePlan": "BusinessPremium",
+  "_usageLocation": "Two-letter country code set on generated users (needed for licensing).",
+  "usageLocation": "US",
+  "_licenseSkuPartNumber": "Optional: SKU for New-BadTenant365Company -AssignLicense (e.g. SPE_E5, SPB). Empty = first SKU from data/CompanyProfile.json licenseSkuPreference with free units.",
+  "licenseSkuPartNumber": "",
+
+  "workloads": ["Graph", "Exchange", "Compliance", "Teams", "SharePoint"],
+
+  "outputRoot": "./BadTenant365-output"
+}

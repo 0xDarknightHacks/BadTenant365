@@ -1,0 +1,18 @@
+# BadTenant365 scenario definition
+# Schema: metadata-only (v0). Split from ENT-25 on 2026-12-23.
+
+id: ENT-25C
+title: Dynamic group with an all-users rule
+workload: Entra ID
+scenario:
+  vulnerable_state: Dynamic security group whose membership rule matches every enabled user
+write_path: Graph
+licensing:
+  business_premium: 'Yes'
+  enterprise_e5: 'Yes'
+status: BP live-verified; E5 live-verified 2026-12-24 (baseline, deploy, independent read, revert, baseline)
+risk_level: Low
+operational_note: null
+reference_checks:
+  count: 0
+  ids: []

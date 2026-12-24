@@ -1,0 +1,27 @@
+# BadTenant365 scenario definition
+# Schema: metadata-only (v0) — concrete Graph/PowerShell parameters to be added once the deploy engine is designed
+
+id: ENT-03
+title: No MFA for users and guests
+workload: Entra ID
+scenario:
+  vulnerable_state: No all-users, all-apps MFA policy; guests not covered
+write_path: Graph
+licensing:
+  business_premium: 'Yes'
+  enterprise_e5: 'Yes'
+status: BP live-verified; E5 live-verified 2026-12-24 (baseline, deploy, independent read, revert, baseline)
+risk_level: High
+operational_note: null
+reference_checks:
+  count: 9
+  ids:
+  - CIS.M365.5.2.2.2
+  - CISA.MS.AAD.3.2
+  - ASD.ISM-1504
+  - MT.1003
+  - MT.1004
+  - MT.1007
+  - MT.1016
+  - MT.1259
+  - DISA.V-267341

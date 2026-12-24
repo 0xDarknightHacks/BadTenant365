@@ -1,0 +1,19 @@
+# BadTenant365 scenario definition
+# Schema: metadata-only (v0) — concrete Graph/PowerShell parameters to be added once the deploy engine is designed
+
+id: SPO-04
+title: Infected files downloadable
+workload: SharePoint/OneDrive
+scenario:
+  vulnerable_state: Malware download not blocked
+write_path: SharePoint module
+licensing:
+  business_premium: 'Yes'
+  enterprise_e5: 'Yes'
+status: BP live run found the tenant already vulnerable (no-op); E5 full pass found it already vulnerable (no-op); E5 live proof 2026-12-24 run-20261224-212041-510 by forcing the secure state first (deploy, independent read, revert, baseline, original restored)
+risk_level: Medium
+operational_note: null
+reference_checks:
+  count: 1
+  ids:
+  - CIS.M365.7.3.1

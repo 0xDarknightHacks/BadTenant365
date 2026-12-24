@@ -1,0 +1,26 @@
+# BadTenant365 scenario definition
+# Schema: metadata-only (v0) — concrete Graph/PowerShell parameters to be added once the deploy engine is designed
+
+id: ENT-11
+title: Users can register apps and create tenants
+workload: Entra ID
+scenario:
+  vulnerable_state: Default user permissions left open
+write_path: Graph
+licensing:
+  business_premium: 'Yes'
+  enterprise_e5: 'Yes'
+status: BP live-verified; E5 live-verified 2026-12-24 (baseline, deploy, independent read, revert, baseline)
+risk_level: Medium
+operational_note: null
+reference_checks:
+  count: 8
+  ids:
+  - CIS.M365.5.1.2.2
+  - CIS.M365.5.1.2.3
+  - CISA.MS.AAD.5.1
+  - EIDSCA.AP10
+  - EIDSCA.AP12
+  - MT.1068
+  - MT.1225
+  - EIDSCA.AP15

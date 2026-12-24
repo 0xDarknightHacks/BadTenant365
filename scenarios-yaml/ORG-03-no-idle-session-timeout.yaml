@@ -1,0 +1,20 @@
+# BadTenant365 scenario definition
+# Schema: metadata-only (v0) — concrete Graph/PowerShell parameters to be added once the deploy engine is designed
+
+id: ORG-03
+title: No idle session timeout
+workload: Entra ID
+scenario:
+  vulnerable_state: Unmanaged browsers never time out
+write_path: Graph
+licensing:
+  business_premium: 'Yes'
+  enterprise_e5: 'Yes'
+status: BP assertion-only (never writes); E5 not run (assertion-only by design)
+risk_level: Low
+operational_note: null
+reference_checks:
+  count: 2
+  ids:
+  - CIS.M365.1.3.2
+  - DISA.V-270200

@@ -1,0 +1,27 @@
+# BadTenant365 scenario definition
+# Schema: metadata-only (v0) — concrete Graph/PowerShell parameters to be added once the deploy engine is designed
+
+id: SPO-02
+title: Dangerous default links
+workload: SharePoint/OneDrive
+scenario:
+  vulnerable_state: Anyone links by default, edit rights, never expire, no guest expiry or reverification
+write_path: SharePoint module
+licensing:
+  business_premium: 'Yes'
+  enterprise_e5: 'Yes'
+status: BP live-verified; E5 live-verified 2026-12-24 (an unset DefaultLinkPermission reverts to View, known limit)
+risk_level: High
+operational_note: null
+reference_checks:
+  count: 9
+  ids:
+  - CIS.M365.7.2.7
+  - CIS.M365.7.2.9
+  - CIS.M365.7.2.10
+  - CIS.M365.7.2.11
+  - CISA.MS.SHAREPOINT.2.1
+  - CISA.MS.SHAREPOINT.2.2
+  - CISA.MS.SHAREPOINT.3.1
+  - CISA.MS.SHAREPOINT.3.2
+  - CISA.MS.SHAREPOINT.3.3

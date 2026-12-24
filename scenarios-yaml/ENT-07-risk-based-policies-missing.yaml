@@ -1,0 +1,28 @@
+# BadTenant365 scenario definition
+# Schema: metadata-only (v0) — concrete Graph/PowerShell parameters to be added once the deploy engine is designed
+
+id: ENT-07
+title: Risk-based policies missing
+workload: Entra ID
+scenario:
+  vulnerable_state: No sign-in, user or agent risk policy
+write_path: Graph
+licensing:
+  business_premium: Yes (1 P2 user)
+  enterprise_e5: 'Yes'
+status: BP live-verified 2026-12-23; E5 live-verified 2026-12-24 (baseline, deploy, independent read, revert, baseline)
+risk_level: Medium
+operational_note: null
+reference_checks:
+  count: 10
+  ids:
+  - CIS.M365.5.2.2.6
+  - CIS.M365.5.2.2.7
+  - CIS.M365.5.2.2.8
+  - CISA.MS.AAD.2.1
+  - CISA.MS.AAD.2.3
+  - MT.1012
+  - MT.1013
+  - MT.1049
+  - MT.1181
+  - MT.1253

@@ -1,0 +1,31 @@
+# BadTenant365 scenario definition
+# Schema: metadata-only (v0) — concrete Graph/PowerShell parameters to be added once the deploy engine is designed
+
+id: TMS-02
+title: Anonymous users join, start and skip lobby
+workload: Teams
+scenario:
+  vulnerable_state: Lobby open to everyone including dial-in
+write_path: Teams PowerShell
+licensing:
+  business_premium: 'Yes'
+  enterprise_e5: 'Yes'
+status: BP live-verified; E5 live-verified 2026-12-24 (baseline, deploy, independent read, revert, baseline)
+risk_level: High
+operational_note: null
+reference_checks:
+  count: 13
+  ids:
+  - CIS.M365.8.5.1
+  - CIS.M365.8.5.2
+  - CIS.M365.8.5.3
+  - CIS.M365.8.5.4
+  - CIS.M365.8.5.5
+  - CISA.MS.TEAMS.1.2
+  - CISA.MS.TEAMS.1.3
+  - CISA.MS.TEAMS.1.4
+  - CISA.MS.TEAMS.1.5
+  - MT.1042
+  - MT.1045
+  - MT.1046
+  - MT.1047

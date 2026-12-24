@@ -1,0 +1,19 @@
+# BadTenant365 scenario definition
+# Schema: metadata-only (v0) — concrete Graph/PowerShell parameters to be added once the deploy engine is designed
+
+id: ORG-05
+title: Customer Lockbox off
+workload: Entra ID
+scenario:
+  vulnerable_state: Lockbox disabled
+write_path: Exchange Online PowerShell
+licensing:
+  business_premium: 'No'
+  enterprise_e5: 'Yes'
+status: BP live run found it already off (no-op); E5 read-only preview also already off; write path never exercised on either tenant
+risk_level: Low
+operational_note: null
+reference_checks:
+  count: 1
+  ids:
+  - CIS.M365.1.3.6

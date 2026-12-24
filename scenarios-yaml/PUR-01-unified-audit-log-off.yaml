@@ -1,0 +1,21 @@
+# BadTenant365 scenario definition
+# Schema: metadata-only (v0) — concrete Graph/PowerShell parameters to be added once the deploy engine is designed
+
+id: PUR-01
+title: Unified audit log off
+workload: Purview
+scenario:
+  vulnerable_state: Ingestion disabled
+write_path: Exchange Online PowerShell
+licensing:
+  business_premium: 'Yes'
+  enterprise_e5: 'Yes'
+status: BP live-verified (reference; audit log read on, turned off, then restored; fixed to use the Exchange cmdlet copy because the Compliance copy misreads this setting; the effect takes up to 60 minutes service-side); E5 live-verified 2026-12-24 (baseline, deploy, independent read, revert, baseline)
+risk_level: High
+operational_note: Lowers visibility
+reference_checks:
+  count: 3
+  ids:
+  - CIS.M365.3.1.1
+  - CISA.MS.SECURITYSUITE.5.1
+  - MT.1172

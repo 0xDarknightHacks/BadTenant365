@@ -1,0 +1,20 @@
+# BadTenant365 scenario definition
+# Schema: metadata-only (v0) — concrete Graph/PowerShell parameters to be added once the deploy engine is designed
+
+id: ENT-21
+title: No access reviews
+workload: Entra ID
+scenario:
+  vulnerable_state: Guest and privileged-role reviews absent
+write_path: Graph
+licensing:
+  business_premium: Yes (1 P2 user)
+  enterprise_e5: 'Yes'
+status: BP assertion-only (never writes); E5 not run (assertion-only by design)
+risk_level: Low
+operational_note: null
+reference_checks:
+  count: 2
+  ids:
+  - CIS.M365.5.3.2
+  - CIS.M365.5.3.3

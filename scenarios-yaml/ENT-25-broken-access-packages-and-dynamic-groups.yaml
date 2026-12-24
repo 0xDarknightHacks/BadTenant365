@@ -1,0 +1,28 @@
+# BadTenant365 scenario definition
+# Schema: metadata-only (v0) — concrete Graph/PowerShell parameters to be added once the deploy engine is designed
+
+id: ENT-25
+title: Broken access packages and dynamic groups
+workload: Entra ID
+scenario:
+  vulnerable_state: Stale catalog resources, direct members in governed groups, risky rules
+write_path: Graph
+licensing:
+  business_premium: 'No'
+  enterprise_e5: 'Yes'
+status: No-op parent (split into ENT-25A to ENT-25C)
+risk_level: Medium
+operational_note: null
+reference_checks:
+  count: 10
+  ids:
+  - MT.1106
+  - MT.1107
+  - MT.1108
+  - MT.1109
+  - MT.1110
+  - MT.1196
+  - MT.1197
+  - MT.1255
+  - MT.1256
+  - MT.1257

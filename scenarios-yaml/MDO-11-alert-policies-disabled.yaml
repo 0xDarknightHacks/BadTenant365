@@ -1,0 +1,21 @@
+# BadTenant365 scenario definition
+# Schema: metadata-only (v0) — concrete Graph/PowerShell parameters to be added once the deploy engine is designed
+
+id: MDO-11
+title: Alert policies disabled
+workload: Defender for Office 365
+scenario:
+  vulnerable_state: Protection alerts off or sent nowhere
+write_path: Security & Compliance PowerShell
+licensing:
+  business_premium: 'Yes'
+  enterprise_e5: 'Yes'
+status: Will not implement (system alert policies cannot be disabled programmatically)
+risk_level: Medium
+operational_note: Lowers visibility
+reference_checks:
+  count: 3
+  ids:
+  - CISA.MS.SECURITYSUITE.4.1
+  - CISA.MS.SECURITYSUITE.4.2
+  - ORCA.242

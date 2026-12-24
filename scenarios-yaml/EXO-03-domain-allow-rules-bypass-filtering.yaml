@@ -1,0 +1,24 @@
+# BadTenant365 scenario definition
+# Schema: metadata-only (v0) — concrete Graph/PowerShell parameters to be added once the deploy engine is designed
+
+id: EXO-03
+title: Domain allow rules bypass filtering
+workload: Exchange Online
+scenario:
+  vulnerable_state: Transport rule sets SCL -1 for named domains
+write_path: Exchange Online PowerShell
+licensing:
+  business_premium: 'Yes'
+  enterprise_e5: 'Yes'
+status: BP live-verified; E5 live-verified 2026-12-24 (baseline, deploy, independent read, revert, baseline)
+risk_level: High
+operational_note: null
+reference_checks:
+  count: 6
+  ids:
+  - CIS.M365.6.2.2
+  - MT.1043
+  - ORCA.118.2
+  - ORCA.118.4
+  - ORCA.189
+  - ORCA.189.2

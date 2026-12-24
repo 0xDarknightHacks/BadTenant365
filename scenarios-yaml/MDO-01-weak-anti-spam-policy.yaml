@@ -1,0 +1,35 @@
+# BadTenant365 scenario definition
+# Schema: metadata-only (v0) — concrete Graph/PowerShell parameters to be added once the deploy engine is designed
+
+id: MDO-01
+title: Weak anti-spam policy
+workload: Defender for Office 365
+scenario:
+  vulnerable_state: High thresholds, spam and phish delivered to inbox, short quarantine, no ZAP
+write_path: Exchange Online PowerShell
+licensing:
+  business_premium: 'Yes'
+  enterprise_e5: 'Yes'
+status: BP live-verified; E5 live-verified 2026-12-24 (baseline, deploy, independent read, revert, baseline)
+risk_level: Medium
+operational_note: null
+reference_checks:
+  count: 17
+  ids:
+  - CIS.M365.2.1.6
+  - CISA.MS.SECURITYSUITE.6.1
+  - ORCA.100
+  - ORCA.101
+  - ORCA.102
+  - ORCA.104
+  - ORCA.106
+  - ORCA.107
+  - ORCA.120.1
+  - ORCA.120.3
+  - ORCA.121
+  - ORCA.139
+  - ORCA.140
+  - ORCA.141
+  - ORCA.142
+  - ORCA.231
+  - ORCA.244

@@ -1,0 +1,26 @@
+# BadTenant365 scenario definition
+# Schema: metadata-only (v0) — concrete Graph/PowerShell parameters to be added once the deploy engine is designed
+
+id: EXO-07
+title: Permissive Outlook client settings
+workload: Exchange Online
+scenario:
+  vulnerable_state: Add-ins, personal accounts, extra storage, open Bookings; MailTips off
+write_path: Exchange Online PowerShell
+licensing:
+  business_premium: 'Yes'
+  enterprise_e5: 'Yes'
+status: BP live-verified (OWA part already vulnerable); E5 live-verified 2026-12-24 (baseline, deploy, independent read, revert, baseline)
+risk_level: Medium
+operational_note: null
+reference_checks:
+  count: 8
+  ids:
+  - CIS.M365.6.3.1
+  - CIS.M365.6.3.2
+  - CIS.M365.6.5.2
+  - CIS.M365.6.5.3
+  - CIS.M365.1.3.9
+  - MT.1039
+  - MT.1041
+  - MT.1083

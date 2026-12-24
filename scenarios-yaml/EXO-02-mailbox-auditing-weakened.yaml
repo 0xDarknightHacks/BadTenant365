@@ -1,0 +1,22 @@
+# BadTenant365 scenario definition
+# Schema: metadata-only (v0) — concrete Graph/PowerShell parameters to be added once the deploy engine is designed
+
+id: EXO-02
+title: Mailbox auditing weakened
+workload: Exchange Online
+scenario:
+  vulnerable_state: Org auditing off, bypass on a mailbox, actions trimmed
+write_path: Exchange Online PowerShell
+licensing:
+  business_premium: 'Yes'
+  enterprise_e5: 'Yes'
+status: BP live-verified; E5 live-verified 2026-12-24 (baseline, deploy, independent read, revert, baseline)
+risk_level: Medium
+operational_note: Lowers visibility
+reference_checks:
+  count: 4
+  ids:
+  - CIS.M365.6.1.1
+  - CIS.M365.6.1.2
+  - CIS.M365.6.1.3
+  - CISA.MS.EXO.13.1

@@ -1,0 +1,21 @@
+# BadTenant365 scenario definition
+# Schema: metadata-only (v0) — concrete Graph/PowerShell parameters to be added once the deploy engine is designed
+
+id: EXO-04
+title: No external sender warning
+workload: Exchange Online
+scenario:
+  vulnerable_state: External tagging off
+write_path: Exchange Online PowerShell
+licensing:
+  business_premium: 'Yes'
+  enterprise_e5: 'Yes'
+status: BP live run found the tenant already vulnerable (no-op); E5 live run found the tenant already vulnerable (no-op)
+risk_level: Low
+operational_note: null
+reference_checks:
+  count: 3
+  ids:
+  - CIS.M365.6.2.3
+  - CISA.MS.EXO.7.1
+  - ORCA.240

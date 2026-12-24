@@ -1,0 +1,34 @@
+# BadTenant365 scenario definition
+# Schema: metadata-only (v0) — concrete Graph/PowerShell parameters to be added once the deploy engine is designed
+
+id: ENT-13
+title: Open user consent
+workload: Entra ID
+scenario:
+  vulnerable_state: Users and group owners consent to any app; no admin consent workflow
+write_path: Graph
+licensing:
+  business_premium: 'Yes'
+  enterprise_e5: 'Yes'
+status: Documented tenant limitation (fails by design on both BP and E5; the service drops the legacy consent policy; revert exact)
+risk_level: High
+operational_note: null
+reference_checks:
+  count: 16
+  ids:
+  - CIS.M365.5.1.5.1
+  - CIS.M365.5.1.5.2
+  - CISA.MS.AAD.5.2
+  - CISA.MS.AAD.5.3
+  - CISA.MS.AAD.5.4
+  - EIDSCA.AP08
+  - EIDSCA.AP09
+  - EIDSCA.CP01
+  - EIDSCA.CP03
+  - EIDSCA.CP04
+  - EIDSCA.CR01
+  - EIDSCA.CR02
+  - EIDSCA.CR03
+  - EIDSCA.CR04
+  - EIDSCA.CR05
+  - MT.1287

@@ -1,0 +1,22 @@
+# BadTenant365 scenario definition
+# Schema: metadata-only (v0) — concrete Graph/PowerShell parameters to be added once the deploy engine is designed
+
+id: ENT-24
+title: Deletion safeguards missing
+workload: Entra ID
+scenario:
+  vulnerable_state: Critical objects lack hard-deletion protection; delete not a protected action
+write_path: Graph beta
+licensing:
+  business_premium: 'Yes'
+  enterprise_e5: 'Yes'
+status: BP assertion-only (never writes); E5 not run (assertion-only by design)
+risk_level: Low
+operational_note: null
+reference_checks:
+  count: 4
+  ids:
+  - MT.1276
+  - MT.1291
+  - MT.1292
+  - MT.1293

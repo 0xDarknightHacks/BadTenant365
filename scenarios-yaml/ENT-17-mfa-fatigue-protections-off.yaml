@@ -1,0 +1,32 @@
+# BadTenant365 scenario definition
+# Schema: metadata-only (v0) — concrete Graph/PowerShell parameters to be added once the deploy engine is designed
+
+id: ENT-17
+title: MFA fatigue protections off
+workload: Entra ID
+scenario:
+  vulnerable_state: Authenticator context and reporting disabled
+write_path: Graph
+licensing:
+  business_premium: 'Yes'
+  enterprise_e5: 'Yes'
+status: BP live-verified; E5 live-verified 2026-12-24 (Authenticator context only)
+risk_level: High
+operational_note: null
+reference_checks:
+  count: 14
+  ids:
+  - CIS.M365.5.2.3.1
+  - CIS.M365.5.2.3.6
+  - CIS.M365.5.2.3.10
+  - CISA.MS.AAD.3.3
+  - EIDSCA.AG02
+  - EIDSCA.AG03
+  - EIDSCA.AM01
+  - EIDSCA.AM02
+  - EIDSCA.AM03
+  - EIDSCA.AM04
+  - EIDSCA.AM06
+  - EIDSCA.AM07
+  - EIDSCA.AM09
+  - EIDSCA.AM10

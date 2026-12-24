@@ -1,0 +1,26 @@
+# BadTenant365 scenario definition
+# Schema: metadata-only (v0) — concrete Graph/PowerShell parameters to be added once the deploy engine is designed
+
+id: ENT-05
+title: No device-based access control
+workload: Entra ID
+scenario:
+  vulnerable_state: No compliant-device grant for apps, registration or unknown platforms
+write_path: Graph
+licensing:
+  business_premium: 'Yes'
+  enterprise_e5: 'Yes'
+status: BP live-verified 2026-12-23; E5 live-verified 2026-12-24 (baseline, deploy, independent read, revert, baseline)
+risk_level: Medium
+operational_note: Policy only; no device needed
+reference_checks:
+  count: 8
+  ids:
+  - CIS.M365.5.2.2.9
+  - CIS.M365.5.2.2.10
+  - CISA.MS.AAD.3.7
+  - CISA.MS.AAD.3.8
+  - MT.1001
+  - MT.1011
+  - MT.1014
+  - MT.1015

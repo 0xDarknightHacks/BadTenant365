@@ -1,0 +1,30 @@
+# BadTenant365 scenario definition
+# Schema: metadata-only (v0) — concrete Graph/PowerShell parameters to be added once the deploy engine is designed
+
+id: ENT-23
+title: Over-privileged apps and owners
+workload: Entra ID
+scenario:
+  vulnerable_state: Paths to Global Admin, owners on privileged apps, tenant-wide mailbox rights, no assignment
+    requirement
+write_path: Graph
+licensing:
+  business_premium: 'Yes'
+  enterprise_e5: 'Yes'
+status: BP live-verified; E5 live-verified 2026-12-24 (baseline, deploy, independent read, revert, baseline)
+risk_level: High
+operational_note: null
+reference_checks:
+  count: 11
+  ids:
+  - MT.1050
+  - MT.1051
+  - MT.1058
+  - MT.1063
+  - MT.1075
+  - MT.1186
+  - MT.1077
+  - MT.1078
+  - MT.1079
+  - MT.1226
+  - MT.1252

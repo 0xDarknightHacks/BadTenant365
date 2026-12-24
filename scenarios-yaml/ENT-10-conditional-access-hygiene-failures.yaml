@@ -1,0 +1,30 @@
+# BadTenant365 scenario definition
+# Schema: metadata-only (v0) — concrete Graph/PowerShell parameters to be added once the deploy engine is designed
+
+id: ENT-10
+title: Conditional Access hygiene failures
+workload: Entra ID
+scenario:
+  vulnerable_state: No break-glass exclusion, empty targets, deprecated grant, report-only Microsoft policies,
+    unprotected exclusion groups
+write_path: Graph
+licensing:
+  business_premium: 'Yes'
+  enterprise_e5: 'Yes'
+status: No-op parent (split into ENT-10A to ENT-10E)
+risk_level: High
+operational_note: null
+reference_checks:
+  count: 11
+  ids:
+  - MT.1005
+  - MT.1035
+  - MT.1036
+  - MT.1038
+  - MT.1066
+  - MT.1072
+  - MT.1184
+  - MT.1224
+  - MT.1020
+  - MT.1071
+  - MT.1061

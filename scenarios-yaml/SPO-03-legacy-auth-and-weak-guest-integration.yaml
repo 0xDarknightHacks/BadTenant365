@@ -1,0 +1,20 @@
+# BadTenant365 scenario definition
+# Schema: metadata-only (v0) — concrete Graph/PowerShell parameters to be added once the deploy engine is designed
+
+id: SPO-03
+title: Legacy auth and weak guest integration
+workload: SharePoint/OneDrive
+scenario:
+  vulnerable_state: Legacy protocols on, B2B integration off
+write_path: SharePoint module
+licensing:
+  business_premium: 'Yes'
+  enterprise_e5: 'Yes'
+status: BP live-verified; E5 live-verified 2026-12-24 (baseline, deploy, independent read, revert, baseline)
+risk_level: Medium
+operational_note: null
+reference_checks:
+  count: 2
+  ids:
+  - CIS.M365.7.2.1
+  - CIS.M365.7.2.2

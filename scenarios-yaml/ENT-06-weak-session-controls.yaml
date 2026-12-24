@@ -1,0 +1,25 @@
+# BadTenant365 scenario definition
+# Schema: metadata-only (v0) — concrete Graph/PowerShell parameters to be added once the deploy engine is designed
+
+id: ENT-06
+title: Weak session controls
+workload: Entra ID
+scenario:
+  vulnerable_state: Persistent browser sessions, no sign-in frequency, no token protection
+write_path: Graph
+licensing:
+  business_premium: 'Yes'
+  enterprise_e5: 'Yes'
+status: BP live-verified 2026-12-23; E5 live-verified 2026-12-24 (baseline, deploy, independent read, revert, baseline)
+risk_level: Medium
+operational_note: null
+reference_checks:
+  count: 7
+  ids:
+  - CIS.M365.5.2.2.4
+  - CIS.M365.5.2.2.11
+  - CIS.M365.5.2.2.13
+  - CIS.M365.5.2.2.16
+  - MT.1017
+  - MT.1018
+  - MT.1019

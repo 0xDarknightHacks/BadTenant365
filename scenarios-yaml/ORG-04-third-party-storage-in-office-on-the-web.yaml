@@ -1,0 +1,19 @@
+# BadTenant365 scenario definition
+# Schema: metadata-only (v0) — concrete Graph/PowerShell parameters to be added once the deploy engine is designed
+
+id: ORG-04
+title: Third-party storage in Office on the web
+workload: Entra ID
+scenario:
+  vulnerable_state: Service principal left enabled
+write_path: Graph
+licensing:
+  business_premium: 'Yes'
+  enterprise_e5: 'Yes'
+status: Will not implement (closed 2026-12-24; Microsoft Learn documents only an admin center toggle, no programmatic write path)
+risk_level: Low
+operational_note: null
+reference_checks:
+  count: 1
+  ids:
+  - CIS.M365.1.3.7

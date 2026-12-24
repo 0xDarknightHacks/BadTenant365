@@ -1,0 +1,21 @@
+# BadTenant365 scenario definition
+# Schema: metadata-only (v0) — concrete Graph/PowerShell parameters to be added once the deploy engine is designed
+
+id: MDO-12
+title: DKIM disabled
+workload: Defender for Office 365
+scenario:
+  vulnerable_state: Signing off for accepted domains
+write_path: Exchange Online PowerShell
+licensing:
+  business_premium: 'Yes'
+  enterprise_e5: 'Yes'
+status: BP assertion-only (never writes); E5 not run (assertion-only by design)
+risk_level: Medium
+operational_note: null
+reference_checks:
+  count: 3
+  ids:
+  - CIS.M365.2.1.9
+  - CISA.MS.EXO.3.1
+  - ORCA.108

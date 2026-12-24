@@ -1,0 +1,18 @@
+# BadTenant365 scenario definition
+# Schema: metadata-only (v0). Split from ENT-10 on 2026-12-23.
+
+id: ENT-10C
+title: CA policy using a deprecated grant control
+workload: Entra ID
+scenario:
+  vulnerable_state: Report-only policy that requires the deprecated approved-client-app grant control
+write_path: Graph
+licensing:
+  business_premium: 'Yes'
+  enterprise_e5: 'Yes'
+status: Will not implement (the service refuses any new policy using the retired grant control)
+risk_level: Low
+operational_note: null
+reference_checks:
+  count: 0
+  ids: []
