@@ -45,7 +45,13 @@ BadTenant365/
 ├─ scenarios-yaml/                the 70 scenario definitions (YAML, metadata-only v0)
 ├─ config/                        config example
 ├─ data/                          company-generator name pools
-└─ docs/SETUP.md                  step-by-step setup guide
+├─ docs/SETUP.md                  step-by-step setup guide
+├─ tools/                         live verification harnesses (lab tenants only, tenant-id guarded):
+│                                 verify-e5, verify-handlers, verify-spo04, verify-bp-sanity, test-company-membership
+├─ _implementation/               build records: STATUS.md (proof table + log), reference notes, per-scenario tickets
+├─ CHANGELOG.md / RELEASE-NOTES.md  history and accepted limitations
+├─ LICENSE                        MIT
+└─ SECURITY.md                    lab-only scope, safety gate, credential handling
 ```
 
 - **Single app + single certificate** authenticates all five workload surfaces. Client secrets are **not** sufficient (Exchange, S&C and SharePoint require certificate-based app-only auth).
@@ -65,7 +71,8 @@ BadTenant365/
 
 ```powershell
 # 0. One-time: create the cert + see the permissions to grant
-Import-Module ./BadTenant365/BadTenant365.psd1
+#    (run from the repo root: in a fresh clone the root is the module folder)
+Import-Module ./BadTenant365.psd1
 Initialize-BadTenant365App -ExportPfx
 
 #    → register the app, upload the .cer, grant + consent the listed permissions

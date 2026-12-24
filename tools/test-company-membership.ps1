@@ -17,7 +17,8 @@
 [CmdletBinding()]
 param(
     [int[]] $Seeds,
-    [int]   $UserCount = 4
+    [int]   $UserCount = 4,
+    [int]   $StartSeed = 4311     # first seed the scan tries; raise it if earlier seeds were used (their users sit in the recycle bin)
 )
 $ErrorActionPreference = 'Stop'
 # The E5 lab tenant id comes from the git-ignored ./config-e5.json (run from the module folder), not from this file.
@@ -37,7 +38,7 @@ foreach ($g in @(Get-MgGroup -All -ErrorAction Stop)) {
 
 if (-not $Seeds) {
     $Seeds = @()
-    for ($s = 4311; $s -le 4600 -and $Seeds.Count -lt 6; $s++) {
+    for ($s = $StartSeed; $s -le ($StartSeed + 289) -and $Seeds.Count -lt 6; $s++) {
         $prof = New-BadTenant365Company -UserCount $UserCount -Seed $s 6>$null
         if (@($prof.groups | Where-Object { $unwritable.ContainsKey($_.DisplayName) }).Count -gt 0) { $Seeds += $s }
     }

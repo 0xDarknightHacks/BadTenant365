@@ -18,7 +18,7 @@ All notable changes to BadTenant365 are recorded here.
 ## [1.0.0] - 2026-12-24
 
 - **SPO-04 proven live (E5, run-20261224-212041-510, `tools/verify-spo04.ps1`):** secure state forced first, deploy set `DisallowInfectedFileDownload` to false (independent read confirmed), revert returned it to true (1 of 1 Reverted), original restored. Its write path had never run live before (both tenants were already vulnerable). ORG-05 is now the only working scenario whose write path has never run live.
-- Version 1.0.0, prerelease label removed. No other code change since 0.3.0-beta2. Final accepted limitations: `RELEASE-NOTES.md`.
+- Version 1.0.0, prerelease label removed. No change to the module code (`Public/`, `Private/`, `Scenarios/`) since 0.3.0-beta2; the company-generator fix and the ORG-04 closure listed under 0.3.0-beta2's closing batch were already in beta2. What changed in 1.0.0 outside the module: the new `tools/verify-spo04.ps1`; the four `tools/` scripts that guard on the E5 tenant (`verify-e5.ps1`, `verify-handlers.ps1`, `test-company-membership.ps1`, `verify-spo04.ps1`) now read the lab tenant id from the git-ignored `./config-e5.json` instead of carrying it in the file, and tenant identifiers were scrubbed from `_implementation/` before the first push; `LICENSE` (MIT), `SECURITY.md`, `.gitattributes` and the README status, prerequisites and licence sections were added. Final accepted limitations: `RELEASE-NOTES.md`.
 
 ## [0.3.0-beta2] - 2026-12-24
 
